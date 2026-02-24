@@ -1,0 +1,265 @@
+
+Prompt:
+Act as a Senior Frontend Developer with experience in Laravel Blade templating.
+
+I am developing a Property Owner Dashboard using Laravel 12 and MySQL.
+I already have a folder structure inside:
+
+resources/views/property_owner/
+
+I want to create a fully responsive reusable Sidebar (Aside Bar) that will be included in all Property Owner dashboard pages using Blade include.
+
+Requirements:
+
+1. Use only:
+   - HTML5
+   - CSS3 (Flexbox / Grid)
+   - Vanilla JavaScript
+   - Blade syntax for Laravel
+   - No Bootstrap or Tailwind
+
+2. Sidebar Must Have:
+
+Dashboard  
+My Properties  
+    - Add Property  
+    - Property List  
+Bookings  
+Tenants  
+Payments  
+Maintenance Requests  
+Messages  
+Reports  
+Profile Settings  
+Logout  
+
+3. UI Features:
+
+- Fully responsive (Desktop, Tablet, Mobile)
+- Collapsible Sidebar (Toggle Button)
+- On Mobile:
+    Sidebar should slide from left
+    Overlay background when opened
+- On Desktop:
+    Collapse to icon-only mode
+- Hover effect with primary color
+- Active Menu Highlight based on current route
+- Dropdown submenu animation
+- Smooth transition effects
+
+4. Laravel Integration:
+
+Use Blade:
+
+route('property_owner.dashboard')
+route('property_owner.property.create')
+route('property_owner.property.index')
+route('property_owner.booking.index')
+route('property_owner.tenant.index')
+route('property_owner.payment.index')
+route('property_owner.maintenance.index')
+route('property_owner.message.index')
+route('property_owner.report.index')
+route('property_owner.profile.index')
+route('logout')
+
+Use:
+
+Request::routeIs()
+
+to highlight active menu.
+
+5. File Structure:
+
+Create:
+
+property_owner/
+    layouts/
+        sidebar.blade.php
+    assets/
+        css/sidebar.css
+        js/sidebar.js
+
+6. Include Usage Example:
+
+@include('property_owner.layouts.sidebar')
+
+7. Icons:
+
+Use FontAwesome CDN
+
+8. Accessibility:
+
+Use aria-labels
+Keyboard navigable
+Semantic aside/nav tags
+
+9. JavaScript Must Handle:
+
+Toggle Collapse
+Mobile Slide
+Dropdown Submenu
+Overlay Close
+Active Menu Auto Expand
+
+10. Output Must Include:
+
+- sidebar.blade.php
+- sidebar.css
+- sidebar.js
+- Example layout integration inside dashboard.blade.php
+
+
+-#############
+
+
+----------------------------------------------------
+Property Owner Dashboard – Full Functional Blueprint
+----------------------------------------------------
+# A Property Owner can:
+    Own multiple properties
+    Possibly own some units (or none)
+    View income, expenses, occupancy, utilities
+    Manage leases and tenants (only for owned properties)
+
+      1. Main Dashboard Overview (Top Summary Cards)
+          🏢 Total Properties Owned
+          🏠 Total Units
+          👥 Occupied Units
+          🚪 Vacant Units
+          💰 Total Monthly Rent (Expected)
+          💵 Collected This Month
+          ⚠️ Pending Dues
+          🧾 Total Expenses (This Month)
+           -> All calculated only for properties he owns.
+
+
+
+      2. Property Overview Section
+          For each property:
+            - Property Name, Address, Total Floors, Total Units, Occupancy %, Monthly Income, Monthly Expenses, Net Profit
+             ->Click → go to Property Details Page
+
+
+
+      3. Property Details Page
+          Inside property:
+                -> Tabs:
+                🏠 Units Tab
+                      List of floors
+                      Units with:
+                      Status (Occupied / Vacant)
+                      Rent
+                      Tenant name
+                      Lease expiry
+                      Action button
+
+                👥 Tenants Tab
+                      Active Tenants
+                      Lease status
+                      Deposit amount
+                      Payment history
+                
+                💡 Utilities Tab
+                      Electricity meters
+                      Water
+                      Gas
+                      Latest readings
+                      Consumption report
+
+                🧾 Expenses Tab
+                      Repairs
+                      Vendor payments
+                      Category summary
+
+                📊 Reports Tab
+                      Monthly income report
+                      Expense breakdown
+                      Occupancy trend
+                      Due collection report
+
+      4. Lease & Billing Management
+            Each lease should allow:
+                  - Start date, End date, Agreed Rent, Service Charge, Utility configuration, Deposit amount, Billing date
+
+                    -> From here owner can:
+                      Generate invoice
+                      Send invoice (email/log)
+                      Record payment (Cash / bKash / Nagad / Bank)
+                      View payment history
+                      Apply deposit (only at move-out)
+
+
+
+
+      5. Income & Expense Dashboard
+         - Charts:
+                📊 Monthly Income vs Expense
+                🥧 Expense Category Breakdown
+                📈 Occupancy Rate Over Time
+                📉 Due Collection Rate
+
+
+
+      6. Deposit Management
+         - For each tenant:
+              Deposit amount (locked)
+              Used? (Yes/No)
+              Adjustment history
+              Refund history
+
+              - Deposit must:
+                  Never mix with income
+                  Be separate ledger
+                  Apply only through deposit_applications table
+
+
+
+      7. Vendor & Repair System
+          - Owner can:
+              -> Add vendors, Create expense, Attach invoice file, Categorize expense, Assign property, Mark paid/unpaid
+
+
+      8. File & Document Center
+         - Property Owner can upload:
+                  Property deed, Lease agreement, Tenant NID, Vendor bills, Repair receipts, Use polymorphic files table.
+
+
+
+      9. Notifications & Alerts
+              - Show alerts:
+                  Lease expiring in 30 days
+                  Unpaid invoice
+                  Meter reading missing
+                  Maintenance overdue
+
+
+      # Important Permission Logic
+           - Property Owner can ONLY access:
+                -> properties he owns (via property_owners table)
+                -> units under those properties
+                -> leases linked to those units
+                -> tenants linked to those leases
+                -> invoices under those leases
+                -> expenses under those properties
+
+
+                ## Navigation Structure
+                   -> Sidebar:
+                          Dashboard
+                          Properties
+                            - All Properties
+                            - Add Property
+                          Units
+                          Tenants
+                          Leases
+                          Invoices
+                          Payments
+                          Deposits
+                          Utilities
+                          Expenses
+                          Vendors
+                          Reports
+                          Documents
+                          Profile
+                          owner_settlements

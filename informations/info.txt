@@ -1,0 +1,7 @@
+1. Laravel Breeze v->^2.3 for authentications -> Blade, pest, 
+2. MySQL
+3. Check route list:
+    php artisan r:l
+
+php artisan optimize -> for remove all cache 
+

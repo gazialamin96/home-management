@@ -1,0 +1,98 @@
+
+How can i develop property Owner dashboard with all property owners functionalities give me the idea please. 
+i giving you my project over view below:
+
+Review & Improvements (Bangladesh context + best practices) 
+
+
+----------------------------------------------------------
+1. User roles (Super Admin, Admin, property Owner, Flat Owner, Tenant)
+               - Super Admin can access and edit, update, Delete all the functionalities of the web Application.
+               - Admin can handle and access all the property Owners, Flat Owners, Tenant's functionalities.
+               - property Owners can access all the functionalities of that property or properties own by him or her but if his/her is not own any flat of that property, that means they will not access that flats. one user can own multiple properties.
+               - Flat Owner can only access his flats functionalities(only he own one or more flats he own). one user can own multiple flats.
+               - Tenant can access only his billing informations like how many month his staying in this property and how many month his bill is pending, also his advance amount which is given to the owner of that property or flat owner (these all are should be read only files).
+                
+
+2. Multi‑owner per property with ownership percentage 
+      - Support both Property‑level and apartment/Flat/Unit‑level ownership
+        - In Bangladesh it’s common to have apartment/flat/Unit ownership (condo style). Keep:
+          - property_owners (who owns the building/land)
+          - unit_owners (who owns individual flats)
+          - Each with percentage to handle joint ownerships.
+            :: [Note: Ownership percentage will be calculated by apartment/flat/Unit Ownership wise]
+
+3. Floors and flats with room details (It will be added by property owners or Flat Owners)
+
+4. Per‑apartment/flat/Unit rent and service pricing and rented vs. vacant dashboard 
+
+5. Use a “Lease/Agreement” table
+    - Don’t bind a tenant directly to a flat. Always bind via a lease (start date, end date, rent, deposit, service charge, billing date). This preserves history and makes future rent changes/audits clear.
+    - Set default prices on Units, but bill via Lease
+    - Store default/base rent/service charge on the unit, but copy/fix actual agreed amounts into the lease. Invoices should reference the lease so amounts remain immutable historically.
+    - Utility metering (Add utility meters (electricity/gas/water), readings, and utility rates (WASA/Titas/DESCO/DPDC logic). I can invoice based on meter readings. Support fixed and per‑unit rates.)
+    - Payments for local gateways (Include methods like Cash, Bank Transfer, Cheque, bKash, Nagad, Rocket, Card with reference fields.)
+    - Advance/Deposit as a separate ledger (Treat deposits as held funds (locked), and apply them at move‑out (or monthly deduction if configured). Keep deposit applications audit trail.)
+    - Flexible charge catalog (Instead of hard‑coding all charge types, have a charge_types table (e.g., rent, service_charge, electricity, gas, water, security_guard, other). Then attach recurring charges to a lease via lease_charges.)
+    - Docs & audit - (Store all uploaded files generically (polymorphic “files” table) so you can attach NID scans, deeds, contracts, bills, photos to any record. Add an activity log for audit.)
+    - Addresses & IDs
+        - Keep present/permanent address for tenants. For Bangladesh:
+          - NID ≈ 10–17 digits (allow variable length, nullable).
+          - Use phone in E.164 format if possible (+8801XXXXXXXXX).
+
+6. Tenant master data with NID/Passport, multi-document upload 
+
+7. Monthly invoice with detailed line items (Rent, Service, Electricity, Gas, Water, Security Guard, etc.) 
+    - Emails/Notifications (Keep an email_logs/notifications table so the invoice “Send” button can be tracked (sent/failed/retry/meta).)
+
+8. Advance (deposit) accounting and final adjustment at move‑out 
+9. Repairs/Purchases/Other expenses tracking System from vendors by Properties Owners or flat owners
+
+
+
+Initially i am assuming these tables should be in my project, So i am giving below: 
+-- =====================================================================
+-- -> How many Tables should be in this project write name of the tables please?
+There is 30 tables are their and table names are: 
+roles,
+permissions,
+role_permissions,
+users,
+user_roles,
+
+owners,
+tenants,
+vendors,
+
+properties,
+property_owners,
+floors,
+units,
+unit_owners,
+
+leases,
+
+utility_meters,
+utility_rates,
+meter_readings,
+
+charge_types,
+lease_charges,
+
+invoices,
+invoice_items,
+payments,
+
+deposits,
+deposit_applications,
+
+expense_categories,
+expenses,
+
+files,
+activity_logs,
+email_logs,
+
+notifications
+
+
